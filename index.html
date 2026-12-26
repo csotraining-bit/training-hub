@@ -1,0 +1,755 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Training and Development Team</title>
+  <style>
+    :root {
+      /* Professional Navy & Gold Palette (WCAG AA/AAA Compliant) */
+      --navy-dark: #0b192c;
+      --navy-primary: #142b52;
+      --navy-light: #1e3a6d;
+      --gold-accent: #d49b27;
+      --gold-soft: #fdf6e7;
+      --gold-dark: #855805;
+
+      --bg: #f4f6f9;
+      --surface: #ffffff;
+      --surface-alt: #f8fafc;
+      --text: #0f172a;
+      --muted: #475569;
+      --border: #cbd5e1;
+      --focus: #b45309;
+
+      /* Accessible File-Type Badges */
+      --doc-bg: #e0ebff;    --doc-text: #142b52;
+      --sheet-bg: #dcfce7;  --sheet-text: #14532d;
+      --form-bg: #f3e8ff;   --form-text: #581c87;
+      --slides-bg: #fef3c7; --slides-text: #78350f;
+      --pdf-bg: #fee2e2;    --pdf-text: #991b1b;
+      --link-bg: #e0f2fe;   --link-text: #0369a1;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.5;
+      margin: 0;
+      padding: 0;
+    }
+
+    /* High-visibility keyboard focus ring */
+    a:focus-visible, input:focus-visible, button:focus-visible, summary:focus-visible {
+      outline: 3px solid var(--focus);
+      outline-offset: 2px;
+    }
+
+    .skip-link {
+      position: absolute;
+      left: -9999px;
+      z-index: 100;
+    }
+    .skip-link:focus {
+      position: fixed;
+      top: 1rem;
+      left: 1rem;
+      padding: 0.65rem 1.25rem;
+      background: var(--gold-accent);
+      color: var(--navy-dark);
+      font-weight: 700;
+      border-radius: 6px;
+      text-decoration: none;
+    }
+
+    /* Navy & Gold Top Banner */
+    header {
+      background: linear-gradient(135deg, var(--navy-dark) 0%, var(--navy-primary) 100%);
+      color: #ffffff;
+      border-bottom: 4px solid var(--gold-accent);
+      padding: 2rem 1.5rem;
+    }
+
+    .header-inner, .container {
+      max-width: 1040px;
+      margin: 0 auto;
+    }
+
+    header h1 {
+      margin: 0;
+      font-size: 1.9rem;
+      letter-spacing: -0.01em;
+    }
+
+    /* Quick-Jump Section Nav */
+    nav.section-nav {
+      background: var(--surface);
+      border-bottom: 1px solid var(--border);
+      padding: 0.75rem 1.5rem;
+    }
+
+    nav.section-nav ul {
+      max-width: 1040px;
+      margin: 0 auto;
+      padding: 0;
+      list-style: none;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 0.75rem 1.5rem;
+    }
+
+    nav.section-nav .nav-label {
+      font-size: 0.85rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      color: var(--muted);
+    }
+
+    nav.section-nav a {
+      color: var(--navy-primary);
+      font-weight: 600;
+      text-decoration: none;
+      padding: 0.25rem 0.5rem;
+      border-radius: 4px;
+      border-bottom: 2px solid transparent;
+      transition: border-color 0.15s ease;
+    }
+
+    nav.section-nav a:hover {
+      border-bottom-color: var(--gold-accent);
+    }
+
+    .container {
+      padding: 2rem 1.5rem 3.5rem;
+    }
+
+    /* Search & Filter Controls */
+    .controls {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 1rem;
+      margin-bottom: 2.25rem;
+      background: var(--surface);
+      padding: 1rem;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      box-shadow: 0 1px 3px rgba(11, 25, 44, 0.05);
+    }
+
+    input[type="search"] {
+      flex: 1 1 240px;
+      padding: 0.65rem 1rem;
+      font-size: 1rem;
+      border: 2px solid var(--border);
+      border-radius: 6px;
+      color: var(--text);
+    }
+
+    input[type="search"]:focus {
+      border-color: var(--navy-primary);
+    }
+
+    .filter-group {
+      display: flex;
+      gap: 0.45rem;
+      flex-wrap: wrap;
+    }
+
+    button.filter-btn {
+      padding: 0.6rem 0.95rem;
+      font-size: 0.92rem;
+      font-weight: 600;
+      color: var(--navy-primary);
+      border: 2px solid var(--border);
+      border-radius: 6px;
+      background: var(--surface);
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+
+    button.filter-btn:hover {
+      border-color: var(--navy-primary);
+      background: #f8fafc;
+    }
+
+    button.filter-btn[aria-pressed="true"] {
+      background: var(--navy-primary);
+      color: #ffffff;
+      border-color: var(--navy-primary);
+      box-shadow: inset 0 -3px 0 var(--gold-accent);
+    }
+
+    /* Main Sections */
+    section {
+      margin-bottom: 2.75rem;
+      scroll-margin-top: 1.5rem;
+    }
+
+    section h2 {
+      font-size: 1.45rem;
+      color: var(--navy-dark);
+      margin: 0 0 1.1rem;
+      padding-bottom: 0.5rem;
+      border-bottom: 2px solid var(--border);
+      display: flex;
+      align-items: center;
+      gap: 0.65rem;
+    }
+
+    section h2::before {
+      content: "";
+      display: inline-block;
+      width: 6px;
+      height: 1.35rem;
+      background: var(--gold-accent);
+      border-radius: 2px;
+    }
+
+    /* Subfolder Accordion Styles */
+    .subfolder-list {
+      display: flex;
+      flex-direction: column;
+      gap: 0.9rem;
+    }
+
+    details.subfolder {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-left: 5px solid var(--navy-primary);
+      border-radius: 8px;
+      box-shadow: 0 2px 4px rgba(11, 25, 44, 0.04);
+      overflow: hidden;
+      transition: border-left-color 0.15s ease;
+    }
+
+    details.subfolder[open] {
+      border-left-color: var(--gold-accent);
+    }
+
+    details.subfolder summary {
+      list-style: none;
+      cursor: pointer;
+      padding: 1.1rem 1.25rem;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+      background: var(--surface);
+      transition: background 0.15s ease;
+    }
+
+    details.subfolder summary::-webkit-details-marker {
+      display: none;
+    }
+
+    details.subfolder summary:hover {
+      background: var(--surface-alt);
+    }
+
+    .folder-header-left {
+      display: flex;
+      align-items: flex-start;
+      gap: 0.85rem;
+    }
+
+    .folder-icon {
+      color: var(--gold-dark);
+      background: var(--gold-soft);
+      border: 1px solid #f3d99b;
+      border-radius: 6px;
+      padding: 0.45rem;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      margin-top: 0.1rem;
+    }
+
+    .folder-title {
+      font-size: 1.15rem;
+      font-weight: 700;
+      color: var(--navy-dark);
+      display: block;
+    }
+
+    .folder-desc {
+      font-size: 0.92rem;
+      color: var(--muted);
+      display: block;
+      margin-top: 0.15rem;
+    }
+
+    .folder-header-right {
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+      flex-shrink: 0;
+    }
+
+    .item-count {
+      font-size: 0.82rem;
+      font-weight: 700;
+      color: var(--navy-primary);
+      background: #e2e8f0;
+      padding: 0.25rem 0.65rem;
+      border-radius: 999px;
+    }
+
+    .chevron {
+      width: 20px;
+      height: 20px;
+      color: var(--navy-primary);
+      transition: transform 0.2s ease;
+    }
+
+    details.subfolder[open] .chevron {
+      transform: rotate(180deg);
+    }
+
+    .folder-content {
+      padding: 1.25rem;
+      background: var(--surface-alt);
+      border-top: 1px solid var(--border);
+    }
+
+    /* Document Cards inside Subfolders */
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+      gap: 1rem;
+      list-style: none;
+      padding: 0;
+      margin: 0;
+    }
+
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-top: 3px solid var(--navy-primary);
+      border-radius: 6px;
+      padding: 1.15rem;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      transition: transform 0.15s ease, box-shadow 0.15s ease, border-top-color 0.15s ease;
+    }
+
+    .card:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 5px 12px rgba(11, 25, 44, 0.08);
+      border-top-color: var(--gold-accent);
+    }
+
+    .badge {
+      display: inline-block;
+      font-size: 0.72rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      padding: 0.2rem 0.55rem;
+      border-radius: 4px;
+      margin-bottom: 0.55rem;
+      width: fit-content;
+    }
+
+    .badge-doc    { background: var(--doc-bg);    color: var(--doc-text); }
+    .badge-sheet  { background: var(--sheet-bg);  color: var(--sheet-text); }
+    .badge-form   { background: var(--form-bg);   color: var(--form-text); }
+    .badge-slides { background: var(--slides-bg); color: var(--slides-text); }
+    .badge-pdf    { background: var(--pdf-bg);    color: var(--pdf-text); }
+    .badge-link   { background: var(--link-bg);   color: var(--link-text); }
+
+    .card a {
+      font-size: 1.05rem;
+      font-weight: 700;
+      color: var(--navy-primary);
+      text-decoration: underline;
+      text-decoration-thickness: 1.5px;
+      text-underline-offset: 3px;
+    }
+
+    .card a:hover {
+      color: var(--gold-dark);
+    }
+
+    .card p {
+      color: var(--muted);
+      font-size: 0.9rem;
+      margin: 0.45rem 0 0;
+    }
+
+    .empty-state {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 2rem;
+      text-align: center;
+      color: var(--muted);
+    }
+
+    .sr-only {
+      position: absolute;
+      width: 1px;
+      height: 1px;
+      overflow: hidden;
+      clip: rect(0, 0, 0, 0);
+      white-space: nowrap;
+    }
+  </style>
+</head>
+<body>
+  <a href="#main-content" class="skip-link">Skip to main content</a>
+
+  <header>
+    <div class="header-inner">
+      <h1>Training and Development Team</h1>
+    </div>
+  </header>
+
+  <nav class="section-nav" aria-label="Jump to section">
+    <ul id="section-nav-list">
+      <li class="nav-label">Sections:</li>
+    </ul>
+  </nav>
+
+  <div class="container">
+    <div class="controls" role="region" aria-label="Filter resources">
+      <label for="search-input" class="sr-only">Search folders, documents, forms, spreadsheets, slides, PDFs, and links</label>
+      <input type="search" id="search-input" placeholder="Search by document title, folder, or keyword...">
+
+      <div class="filter-group" role="group" aria-label="Filter by file type">
+        <button class="filter-btn" data-type="all" aria-pressed="true">All</button>
+        <button class="filter-btn" data-type="doc" aria-pressed="false">Docs</button>
+        <button class="filter-btn" data-type="sheet" aria-pressed="false">Sheets</button>
+        <button class="filter-btn" data-type="form" aria-pressed="false">Forms</button>
+        <button class="filter-btn" data-type="slides" aria-pressed="false">Slides</button>
+        <button class="filter-btn" data-type="pdf" aria-pressed="false">PDFs</button>
+        <button class="filter-btn" data-type="link" aria-pressed="false">Links</button>
+      </div>
+    </div>
+
+    <!-- Live region announces filter result counts to screen readers -->
+    <p id="status-announcement" class="sr-only" aria-live="polite"></p>
+
+    <main id="main-content"></main>
+  </div>
+
+  <script>
+    // Organize your Sections -> Subfolders -> Documents below
+    const hubData = [
+      {
+        section: "General 10-8 Resources",
+        subfolders: [
+          {
+            name: "General",
+            description: "Documents to be used as refreshers",
+            defaultOpen: true,
+            items: [
+              { title: "Scheduling Request Guidance", type: "slides", desc: "", url: "https://docs.google.com/presentation/d/1ne7iY3ze0xG4_T24zGNUNTNoT-KiF6rSC-xLHptHLt0/edit?slide=id.g3115c2da57a_0_22#slide=id.g3115c2da57a_0_22" }
+            ]
+          },
+          {
+            name: "MOUs",
+            description: "A masterbank of all MOU guides",
+            defaultOpen: false,
+            items: [
+              { title: "Units MOU", type: "doc", desc: "", url: "https://docs.google.com/document/d/1queTUa7lfumcwLTwBa9YlIo0n2VZBB2IPDkFiVWQpQk/edit?tab=t.0#heading=h.l76h282mchod" },
+              { title: "Foothill MOU", type: "doc", desc: "", url: "https://docs.google.com/document/d/1R1oDaY9yxqi47MGazYTGnuxR95ggXA42M5xOCq-w3zk/edit?tab=t.0" },
+              { title: "CKC MOU", type: "doc", desc: "", url: "https://docs.google.com/document/d/1o_OvlJC0tWQEvyBJCqDV_Us-3MDBKeqCX_gpUnSJGnI/edit?tab=t.0" },
+              { title: "Blackwell MOU", type: "doc", desc: "", url: "https://docs.google.com/document/d/1gpHESECAj-cNy15oTG0HmWAtoAEv6nTPh3Ip3gXC3SI/edit?tab=t.0" },
+              { title: "Anchor House MOU", type: "doc", desc: "", url: "https://docs.google.com/document/d/1zB4R50l2tj0RLs6AilsL19g_8Nx8N_2nNxFGgb2NWxk/edit?tab=t.0" },
+              { title: "Berkeley Way West MOU", type: "doc", desc: "", url: "https://docs.google.com/document/d/1HXmqevwcFgn4Ed74KQUvkZXS9VD_FDdAoEIs0E939AU/edit?tab=t.0#heading=h.l76h282mchod" },
+              { title: "Concert Manual", type: "doc", desc: "", url: "https://docs.google.com/document/d/1O0XFzq18CWDK3j0q72fJTXpJU4XcW9cnOswbO5td0bg/edit?tab=t.0" }
+            ]
+          },
+          {
+            name: "Housing IC",
+            description: "MOU and related documents",
+            defaultOpen: false,
+            items: [
+              { title: "Housing IC MOU", type: "doc", desc: "", url: "https://docs.google.com/document/d/1mHwwXCfgIEjvUa2ddSqJSVi8AfYGHp7t_wewwEIFnZY/edit?tab=t.0#heading=h.a79t0v4g60gc" },
+              { title: "Housing Notes Template", type: "doc", desc: "", url: "https://docs.google.com/document/d/1pRCjC1NuMdChx-hnpfqKuUIZZFeycZhvR8d7XRTeAd8/edit?tab=t.0" }
+            ]
+          }
+        ]
+      },
+      {
+        section: "For FTOs",
+        subfolders: [
+          {
+            name: "FTE Shift Resources",
+            description: "Documents that guide how a training shift should go, escort or MOU",
+            defaultOpen: true,
+            items: [
+              { title: "Training Progress Log", type: "sheet", desc: "", url: "https://docs.google.com/spreadsheets/d/1bQTpuu1P_9Fqx1mB022x8MkP1fNpHBB8VESaFb7IEB0/edit?gid=510339100#gid=510339100" },
+              { title: "Training Shift Timeline", type: "doc", desc: "", url: "https://docs.google.com/document/d/1JN1WpiuFy8RonjgbdJcQ4S8ANVA_CQFV2JrSpuRSuPk/edit?tab=t.0" },
+              { title: "Escort Shadow Guidance", type: "doc", desc: "", url: "https://docs.google.com/document/d/1ENdtM9p98XgmA7I44b6GYqFarwEysyqcp0gqNEZzfuM/edit?tab=t.0" },
+              { title: "MOU Walk Through", type: "doc", desc: "", url: "https://docs.google.com/document/d/1TbzFeJxbxDdQOdtKpeQryEL1ouyJ2-eUaoolAw_voqk/edit?tab=t.0" },
+              { title: "MOU Checklist", type: "doc", desc: "", url: "https://docs.google.com/document/d/1gnnLTGFNFJ7Zd4OfDQ5gC-BNUIwg5ZYRQAToFOtkg7g/edit?tab=t.0" }
+            ]
+          },
+          {
+            name: "FTO Documents",
+            description: "Information pertinent to FTOs such as shift tracker or meeting notes",
+            defaultOpen: false,
+            items: [
+              { title: "FTE/FTO Master Schedule", type: "sheet", desc: "", url: "https://docs.google.com/spreadsheets/d/1RuPtoREzo3Rj2Rv4lUwXdQJTuBFJyw2gldd0bXTina8/edit?gid=0#gid=0" },
+              { title: "FTO Shift Tracker", type: "sheet", desc: "", url: "https://docs.google.com/spreadsheets/d/1DLCHEqJg-To6shwoxbw-hXJs2lIUQXRrIZf5LlnTA4w/edit?gid=519862225#gid=519862225" },
+              { title: "FTO Question Form", type: "form", desc: "", url: "https://docs.google.com/forms/d/1k5e96YQbXefyvx5DFCPfUeqhXMkCAftnU8SAI3-EwGE/edit?usp=drive_web&ouid=104015595350249463651" }
+            ]
+          },
+          {
+            name: "FTO+ Shifts",
+            description: "Shift guides for FTO+ shifts",
+            defaultOpen: false,
+            items: [
+              { title: "Dispatch Training Checklist", type: "doc", desc: "", url: "https://docs.google.com/document/d/1dxrrA5iBxwBQXb76WS3tcTkCpdk88T9FMKnfbytPVUA/edit?tab=t.0" },
+              { title: "End of Watch Notes Template", type: "doc", desc: "", url: "https://docs.google.com/document/d/1oOfHdOGzS6md7VvNvDkJ6yxdfDibqErBnaPau8MBXzg/edit?usp=drive_web&ouid=104015595350249463651" },
+              { title: "Keys MOU", type: "doc", desc: "", url: "https://docs.google.com/document/d/1K4da_4OwfMONAuy8prqRBHxKav6T0sl5ViIoEkx3Mgg/edit?tab=t.0#heading=h.c91sg8kmqn20" }
+            ]
+          }
+        ]
+      },
+      {
+        section: "For FTEs",
+        subfolders: [
+          {
+            name: "Training Materials",
+            description: "All training documents used throughout training",
+            defaultOpen: true,
+            items: [
+              { title: "FTE/FTO Master Schedule", type: "sheet", desc: "", url: "https://docs.google.com/spreadsheets/d/1RuPtoREzo3Rj2Rv4lUwXdQJTuBFJyw2gldd0bXTina8/edit?gid=0#gid=0" },
+              { title: "Training Progress Log", type: "sheet", desc: "", url: "https://docs.google.com/spreadsheets/d/1bQTpuu1P_9Fqx1mB022x8MkP1fNpHBB8VESaFb7IEB0/edit?gid=510339100#gid=510339100" },
+              { title: "Campus Geography Blank Map", type: "pdf", desc: "", url: "https://drive.google.com/file/d/1VgWvuPwBpKfRrALzE_srk_CdnjJQN04y/view?usp=sharing" },
+              { title: "Campus Geography Filled Map", type: "pdf", desc: "", url: "https://drive.google.com/drive/folders/1gtBq-HCikgoMXqSiSfKNlWc7Yt5taBLn" },
+              { title: "Escort+", type: "doc", desc: "", url: "https://docs.google.com/document/d/16q_DE6PmAdrp4K0gi4HH0qY4CnIWQISYMAxxIUwjTNs/edit?tab=t.0" },
+              { title: "Clery Act Overview", type: "doc", desc: "", url: "https://docs.google.com/document/d/1B51HpJ3LS8ESQJoqVgKGSaMam-FPJf7-33V9HpyotWM/edit?tab=t.0" }
+            ]
+          },
+          {
+            name: "Training Practice",
+            description: "Materials and tools to study for upcoming training tests",
+            defaultOpen: false,
+            items: [
+              { title: "Radio Code Explanations Guide", type: "pdf", desc: "", url: "https://drive.google.com/file/d/1tJbpikWjBTChs6Jsjnx_hZcCC4GrArTR/view" },
+              { title: "Penal Code Explanations Guide", type: "pdf", desc: "", url: "https://drive.google.com/file/d/1xQ3j5i0I1PkjayWFG-3ZDVlsYjshcWse/view" },
+              { title: "Radio and Penal Code Quizlet", type: "link", desc: "", url: "https://quizlet.com/1011337573/cso-radio-and-penal-codes-flash-cards/?funnelUUID=b12b9801-f5b7-4539-b021-f0d6b688a846" }
+            ]
+          }
+        ]
+      },
+      {
+        section: "For the Training Team",
+        subfolders: [
+          {
+            name: "Radio Trainings",
+            description: "All documents related to radio proctoring",
+            defaultOpen: true,
+            items: [
+              { title: "Radio Training Proctor Instructions", type: "doc", desc: "", url: "https://docs.google.com/document/d/1hRUkI5Z_8NBqCsfPeHca_5DNgA2hWrund9T4Edix67k/edit?tab=t.0" },
+              { title: "Radio Training Proctor Spreadsheet", type: "sheet", desc: "", url: "https://docs.google.com/spreadsheets/d/164XUQoOFi_9lv02WsX1-ZITK48lgwa9BBcuaVUDqd4I/edit?usp=drive_web&ouid=104015595350249463651" },
+              { title: "Intermediate Master Scenario Bank", type: "doc", desc: "", url: "https://docs.google.com/document/d/1CfIsBLUl3MFuft8KM4ngcsbaClGyUkajPUllwYRSsyg/edit?tab=t.0" },
+              { title: "Intermediate Proctor Version 1", type: "doc", desc: "", url: "https://docs.google.com/document/d/1tRkp5YXQ5cEEYKqQFHAsMoYRvcIjQaBJe8RCkSH8iuE/edit?tab=t.0" },
+              { title: "Intermediate Proctor Version 2", type: "doc", desc: "", url: "https://docs.google.com/document/d/188NswO-G-WEdNtX8lhTO1XKOgFhUH9k-cQndmJ1dv-Q/edit?tab=t.0" },
+              { title: "Intermediate Proctor Version 3", type: "doc", desc: "", url: "https://docs.google.com/document/d/10YSORSoQi94V99Iu9PmxU11tQSvhPSCPebex5In5-VM/edit?tab=t.0" },
+              { title: "Intermediate Proctor Version 4", type: "doc", desc: "", url: "https://docs.google.com/document/d/1PnvoO3J_BO4j0qAGeAOUQQrOVOmQD5SRDFFJdmcjr7k/edit?tab=t.0" },
+              { title: "Intermediate Proctor Version 5", type: "doc", desc: "", url: "https://docs.google.com/document/d/1TiXkw9qxkMTSgmXxjVNG5uZxSV1kcE7VBCF2W1r3Ecw/edit?tab=t.0" },
+              { title: "Advanced Master Scenario Bank", type: "doc", desc: "", url: "https://docs.google.com/document/d/1RAqo-FBPhQNFShMUcbtZBjXkZeZEs6E2c4-Rj2HYiks/edit?tab=t.0#heading=h.w5qeqr28lhy3" },
+              { title: "Advanced Proctor Version 1", type: "doc", desc: "", url: "https://docs.google.com/document/d/1dnH-dNam7rf9AqgxfJ0YpJ-KZZjTKY4rmiuny65RJQs/edit?tab=t.0" },
+              { title: "Advanced Proctor Version 2", type: "doc", desc: "", url: "https://docs.google.com/document/d/1PDaAZK5W7haFDvmG0qGT7SN4l2PHdflfIKP6UWaQHF0/edit?tab=t.0" },
+              { title: "Advanced Proctor Version 3", type: "doc", desc: "", url: "https://docs.google.com/document/d/1G07Lsxf78q3R-iWOh3RoGL2mE-X-tQkWFVA6PZpLHIk/edit?tab=t.0" },
+              { title: "Advanced Proctor Version 4", type: "doc", desc: "", url: "https://docs.google.com/document/d/1wdbQyIYc14HPBrCDD_q3BdVriicD4GNXWpFyUtZl_-Q/edit?tab=t.0" },
+              { title: "Advanced Proctor Version 5", type: "doc", desc: "", url: "https://docs.google.com/document/d/12Ra4WOrIeKZImc9ZJ7C6idCCxTo7wy-ps17c9TzK7eg/edit?tab=t.0" }
+            ]
+          },
+          {
+            name: "Trainee Onboarding",
+            description: "Everything needed to get an FTE class started",
+            defaultOpen: false,
+            items: [
+              { title: "Training Class Preparation Checklist", type: "doc", desc: "", url: "https://docs.google.com/document/d/15v2hbS8ssznxDM5WNeef0k1RTVGThe8Nlz1BQ0Fq7Tw/edit?tab=t.0" },
+              { title: "FTE Orientation Outline", type: "doc", desc: "", url: "https://docs.google.com/document/d/1-JMF5vw3m3sUA6pgAYaf609ilxgd2IC77W8ZOEm0I_g/edit?tab=t.0#heading=h.av64a6ntqrdd" },
+              { title: "FTE Welcome Email Template", type: "doc", desc: "", url: "https://docs.google.com/document/d/1SiKHoGJ-SGbHJViRaJv-1Uj3HxmxsFK484TaEGXxcgs/edit?tab=t.0" },
+              { title: "Trainee Email Program", type: "sheet", desc: "", url: "https://docs.google.com/spreadsheets/d/1jiRtvE_JIuIHO2Og18iHE2BO_u-FWXXs1oBg1Ibs1SY/edit?gid=0#gid=0" },
+              { title: "Photo Cards Template", type: "slides", desc: "", url: "https://docs.google.com/presentation/d/1ijT-4T4yQaKxZuoIef1P9vbARcnFFvJKYGe42JqL4lI/edit" },
+              { title: "FTO Availability Form", type: "form", desc: "", url: "https://docs.google.com/forms/d/1UxNBaDjBs9V-BdFohywApJXRFFbcA0rpw88_PCYcRuw/edit?usp=drive_web&ouid=104015595350249463651" }
+            ]
+          },
+          {
+            name: "FTO Hiring",
+            description: "Interview packet and forms",
+            defaultOpen: false,
+            items: [
+              { title: "FTO Interview Packet", type: "doc", desc: "", url: "https://docs.google.com/document/d/1p3l3InbdLRil2bdYS61ogLvYkqaXTstcmjED09_3YIQ/edit?tab=t.0" },
+              { title: "FTO Acknowledgement Form", type: "form", desc: "", url: "https://docs.google.com/forms/d/1M5QnsoSkJahamIeoEhVOvJ3gngdKmYnCWJKlE4XDHeQ/edit?usp=drive_web&ouid=104015595350249463651" },
+              { title: "FTO Orientation", type: "slides", desc: "", url: "https://docs.google.com/presentation/d/1itEIuS-IVbGjLaxt-E4-1711HxdYWc7JXCuxyhZ414s/edit?slide=id.p#slide=id.p" }
+            ]
+          }
+        ]
+      }
+    ];
+
+    const typeLabels = {
+      doc: "Google Doc",
+      sheet: "Google Sheet",
+      form: "Google Form",
+      slides: "Google Slides",
+      pdf: "PDF",
+      link: "Web Link"
+    };
+
+    let activeType = "all";
+    let searchQuery = "";
+
+    const main = document.getElementById("main-content");
+    const statusEl = document.getElementById("status-announcement");
+    const navList = document.getElementById("section-nav-list");
+
+    function render() {
+      const isFiltering = activeType !== "all" || searchQuery.length > 0;
+      main.innerHTML = "";
+      navList.innerHTML = '<li class="nav-label">Jump to:</li>';
+
+      let totalVisibleItems = 0;
+      let visibleSectionCount = 0;
+
+      hubData.forEach((secObj, secIdx) => {
+        // Filter subfolders and their inner documents
+        const matchingSubfolders = secObj.subfolders
+          .map(folder => {
+            const folderMatchesSearch =
+              folder.name.toLowerCase().includes(searchQuery) ||
+              (folder.description && folder.description.toLowerCase().includes(searchQuery));
+
+            const matchingItems = folder.items.filter(item => {
+              const matchesType = activeType === "all" || item.type === activeType;
+              const matchesText =
+                folderMatchesSearch ||
+                item.title.toLowerCase().includes(searchQuery) ||
+                (item.desc && item.desc.toLowerCase().includes(searchQuery)) ||
+                secObj.section.toLowerCase().includes(searchQuery);
+              return matchesType && matchesText;
+            });
+
+            return {
+              ...folder,
+              items: matchingItems
+            };
+          })
+          .filter(folder => folder.items.length > 0);
+
+        if (matchingSubfolders.length === 0) return;
+
+        visibleSectionCount++;
+        const sectionItemCount = matchingSubfolders.reduce((sum, f) => sum + f.items.length, 0);
+        totalVisibleItems += sectionItemCount;
+
+        const headingId = `sec-${secIdx}`;
+
+        // Add quick-jump nav link
+        const navLi = document.createElement("li");
+        navLi.innerHTML = `<a href="#${headingId}">${secObj.section} (${sectionItemCount})</a>`;
+        navList.appendChild(navLi);
+
+        // Create section container
+        const sectionEl = document.createElement("section");
+        sectionEl.setAttribute("aria-labelledby", headingId);
+
+        const h2 = document.createElement("h2");
+        h2.id = headingId;
+        h2.textContent = secObj.section;
+        sectionEl.appendChild(h2);
+
+        const folderListEl = document.createElement("div");
+        folderListEl.className = "subfolder-list";
+
+        matchingSubfolders.forEach(folder => {
+          const details = document.createElement("details");
+          details.className = "subfolder";
+          // Auto-open folders when searching/filtering, or if defaultOpen is true
+          if (isFiltering || folder.defaultOpen) {
+            details.open = true;
+          }
+
+          const countLabel = folder.items.length === 1 ? "1 item" : `${folder.items.length} items`;
+
+          details.innerHTML = `
+            <summary>
+              <div class="folder-header-left">
+                <span class="folder-icon" aria-hidden="true">
+                  <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M22 19a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h5l2 3h9a2 2 0 0 1 2 2z"></path>
+                  </svg>
+                </span>
+                <div>
+                  <span class="folder-title">${folder.name}</span>
+                  ${folder.description ? `<span class="folder-desc">${folder.description}</span>` : ""}
+                </div>
+              </div>
+              <div class="folder-header-right">
+                <span class="item-count">${countLabel}</span>
+                <svg class="chevron" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+                  <polyline points="6 9 12 15 18 9"></polyline>
+                </svg>
+              </div>
+            </summary>
+            <div class="folder-content">
+              <ul class="grid">
+                ${folder.items.map(item => `
+                  <li class="card">
+                    <div>
+                      <span class="badge badge-${item.type}">${typeLabels[item.type]}</span>
+                      <div>
+                        <a href="${item.url}" target="_blank" rel="noopener noreferrer">
+                          ${item.title}<span class="sr-only"> (${typeLabels[item.type]}, opens in new tab)</span>
+                        </a>
+                      </div>
+                      ${item.desc ? `<p>${item.desc}</p>` : ""}
+                    </div>
+                  </li>
+                `).join("")}
+              </ul>
+            </div>
+          `;
+
+          folderListEl.appendChild(details);
+        });
+
+        sectionEl.appendChild(folderListEl);
+        main.appendChild(sectionEl);
+      });
+
+      if (visibleSectionCount === 0) {
+        main.innerHTML = '<div class="empty-state"><p>No matching folders or documents found. Try clearing your search or switching the file-type filter.</p></div>';
+        navList.innerHTML += '<li><span style="color: var(--muted); font-size: 0.9rem;">No sections visible</span></li>';
+        statusEl.textContent = "0 resources found.";
+      } else {
+        statusEl.textContent = `Showing ${totalVisibleItems} resources across ${visibleSectionCount} sections.`;
+      }
+    }
+
+    document.getElementById("search-input").addEventListener("input", (e) => {
+      searchQuery = e.target.value.trim().toLowerCase();
+      render();
+    });
+
+    document.querySelectorAll(".filter-btn").forEach(btn => {
+      btn.addEventListener("click", () => {
+        document.querySelectorAll(".filter-btn").forEach(b => b.setAttribute("aria-pressed", "false"));
+        btn.setAttribute("aria-pressed", "true");
+        activeType = btn.dataset.type;
+        render();
+      });
+    });
+
+    render();
+  </script>
+</body>
+</html>
